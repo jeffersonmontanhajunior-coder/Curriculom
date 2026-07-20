@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Currículom</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{font-family:'Inter',sans-serif}
+.font-serif{font-family:'Cormorant Garamond',Georgia,serif}
+.fade-in{animation:fadeIn 0.5s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.vinho{color:#741a2f}
+.bg-vinho{background:#741a2f}
+.bg-vinho-claro{background:#9c2d47}
+.text-pessego{color:#ffc6a8}
+.bg-pessego{background:#ffc6a8}
+.bg-pessego-claro{background:#ffe4d6}
+.bg-creme{background:#faf6f2}
+.bg-papel{background:#f5f0eb}
+.text-grafite{color:#2d2420}
+.text-warm{color:#8b7d72}
+.border-vinho-light{border-color:rgba(116,26,47,0.1)}
+.vintage-shadow{box-shadow:0 2px 12px rgba(45,36,32,0.06),0 8px 32px rgba(45,36,32,0.04)}
+.premium-card{background:linear-gradient(145deg,#faf6f2,#f5f0eb);border:1px solid rgba(116,26,47,0.08)}
+.hero-gradient{background:linear-gradient(160deg,#faf6f2,#ffe4d6,#ffc6a8)}
+.divider-vinho{height:1px;background:linear-gradient(90deg,transparent,#741a2f,#741a2f,transparent);opacity:0.15}
+.btn-primary{background:linear-gradient(135deg,#741a2f,#9c2d47);box-shadow:0 4px 16px rgba(116,26,47,0.25)}
+.btn-primary:hover{box-shadow:0 6px 24px rgba(116,26,47,0.35);transform:translateY(-1px)}
+.btn-secondary{background:transparent;border:1.5px solid #741a2f;color:#741a2f}
+.btn-secondary:hover{background:#741a2f;color:#faf6f2}
+.tag-premium{background:linear-gradient(135deg,#741a2f,#9c2d47);color:#faf6f2}
+.tag-free{background:#ffc6a8;color:#4a0f1e}
+input:focus,textarea:focus{outline:none;border-color:#741a2f;box-shadow:0 0 0 3px rgba(116,26,47,0.08)}
+.cv-classico{background:#fff;padding:40px 48px;font-family:'Inter',sans-serif;color:#2d2420}
+.cv-classico .cv-name{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;color:#741a2f;letter-spacing:-0.5px;margin-bottom:4px}
+.cv-classico .cv-contact{font-size:11px;color:#8b7d72;letter-spacing:0.3px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid rgba(116,26,47,0.1)}
+.cv-classico .cv-section{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;color:#741a2f;text-transform:uppercase;letter-spacing:2.5px;margin-top:28px;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid rgba(116,26,47,0.08)}
+.cv-classico .cv-item{margin-bottom:14px}
+.cv-classico .cv-item-title{font-weight:600;font-size:12.5px;color:#2d2420}
+.cv-classico .cv-item-sub{font-size:11px;color:#8b7d72;margin-top:1px}
+.cv-classico .cv-item-desc{font-size:11.5px;color:#5a4d45;margin-top:3px;line-height:1.6}
+.cv-classico .cv-skill{display:inline-block;background:#faf6f2;border:1px solid rgba(116,26,47,0.1);padding:3px 10px;border-radius:3px;font-size:10.5px;color:#5a4d45;margin:2px 3px 2px 0;letter-spacing:0.2px}
+.cv-classico .cv-resumo{font-size:11.5px;color:#5a4d45;line-height:1.7;margin-bottom:4px}
+.cv-moderno{background:#fff;padding:40px 48px;font-family:'Inter',sans-serif;color:#2d2420}
+.cv-moderno .cv-header{display:flex;align-items:flex-start;gap:24px;margin-bottom:28px;padding-bottom:20px;border-bottom:2px solid #741a2f}
+.cv-moderno .cv-avatar{width:72px;height:72px;background:linear-gradient(135deg,#741a2f,#9c2d47);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#faf6f2;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600}
+.cv-moderno .cv-name{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:#741a2f;letter-spacing:-0.5px}
+.cv-moderno .cv-contact{font-size:11px;color:#8b7d72;letter-spacing:0.3px;margin-top:4px}
+.cv-moderno .cv-section{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;color:#741a2f;text-transform:uppercase;letter-spacing:2.5px;margin-top:24px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.cv-moderno .cv-section::before{content:'';width:24px;height:1px;background:#741a2f}
+.cv-moderno .cv-item{margin-bottom:14px;padding-left:16px;border-left:2px solid rgba(116,26,47,0.12)}
+.cv-moderno .cv-item-title{font-weight:600;font-size:12.5px;color:#2d2420}
+.cv-moderno .cv-item-sub{font-size:11px;color:#8b7d72;margin-top:1px}
+.cv-moderno .cv-item-desc{font-size:11.5px;color:#5a4d45;margin-top:3px;line-height:1.6}
+.cv-moderno .cv-skill{background:linear-gradient(135deg,#741a2f,#9c2d47);color:#faf6f2;padding:4px 12px;border-radius:2px;font-size:10.5px;margin:2px 3px 2px 0;display:inline-block;letter-spacing:0.3px}
+.cv-moderno .cv-resumo{font-size:11.5px;color:#5a4d45;line-height:1.7;margin-bottom:4px}
+.cv-executivo{background:#2d2420;padding:48px 56px;font-family:'Inter',sans-serif;color:#faf6f2}
+.cv-executivo .cv-header{text-align:center;padding-bottom:28px;border-bottom:1px solid rgba(255,198,168,0.15);margin-bottom:28px}
+.cv-executivo .cv-name{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:500;color:#ffc6a8;letter-spacing:2px}
+.cv-executivo .cv-contact{font-size:11px;color:#8b7d72;letter-spacing:1px;margin-top:8px}
+.cv-executivo .cv-section{font-family:'Cormorant Garamond',serif;font-size:12px;font-weight:600;color:#ffc6a8;text-transform:uppercase;letter-spacing:3.5px;margin-top:32px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid rgba(255,198,168,0.1)}
+.cv-executivo .cv-item{margin-bottom:16px}
+.cv-executivo .cv-item-title{font-weight:600;font-size:12.5px;color:#faf6f2}
+.cv-executivo .cv-item-sub{font-size:11px;color:#8b7d72;margin-top:2px}
+.cv-executivo .cv-item-desc{font-size:11.5px;color:#c4b5a8;margin-top:4px;line-height:1.7}
+.cv-executivo .cv-skill{border:1px solid rgba(255,198,168,0.3);color:#ffc6a8;padding:3px 12px;border-radius:2px;font-size:10.5px;margin:2px 3px 2px 0;display:inline-block;letter-spacing:0.5px}
+.cv-executivo .cv-resumo{font-size:11.5px;color:#c4b5a8;line-height:1.7;margin-bottom:4px}
+.ad-countdown{font-variant-numeric:tabular-nums;font-family:'Cormorant Garamond',serif}
+</style>
+</head>
+<body class="bg-creme text-grafite">
+<div id="app">
+<div id="page-home" class="fade-in">
+  <nav class="bg-creme/90 backdrop-blur-md border-b border-vinho-light sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <div class="w-10 h-10 bg-vinho rounded-lg flex items-center justify-center text-pessego font-serif font-bold text-xl" style="box-shadow:0 2px 8px rgba(116,26,47,0.2)">C</div>
+        <div class="flex flex-col">
+          <span class="font-serif font-bold text-xl vinho leading-none tracking-tight">urrículom</span>
+          <span class="text-[9px] text-warm tracking-[3px] uppercase font-medium mt-0.5">Curriculum Vitae</span>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-warm">
+        <a href="#" onclick="scrollToTemplates()" class="hover:text-vinho transition-colors duration-300 tracking-wide text-xs uppercase">Templates</a>
+        <a href="#" onclick="scrollToComoFunciona()" class="hover:text-vinho transition-colors duration-300 tracking-wide text-xs uppercase">Como Funciona</a>
+        <a href="#" onclick="scrollToBlog()" class="hover:text-vinho transition-colors duration-300 tracking-wide text-xs uppercase">Blog</a>
+      </div>
+    </div>
+  </nav>
+  <section class="hero-gradient relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-pessego/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 bg-vinho/5 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4"></div>
+    <div class="max-w-5xl mx-auto px-6 pt-20 pb-24 text-center relative">
+      <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/60 backdrop-blur-sm border border-vinho-light rounded-full text-xs font-medium vinho mb-8 tracking-wide">
+        <span class="w-1.5 h-1.5 bg-vinho rounded-full animate-pulse"></span>
+        100% Gratuito · Pronto em 5 minutos
+      </div>
+      <h1 class="font-serif font-bold text-5xl md:text-6xl text-grafite leading-[1.1] mb-6 max-w-3xl mx-auto">
+        Seu currículo,<br><span class="vinho italic">como deveria ser.</span>
+      </h1>
+      <p class="text-warm text-base max-w-md mx-auto mb-10 leading-relaxed font-light">
+        Templates elegantes, editor intuitivo e download em PDF. Sem assinaturas escondidas, sem complicação.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center mb-12">
+        <button onclick="startEditor('classico')" class="btn-primary px-8 py-3.5 rounded-lg text-white font-medium text-sm tracking-wide transition-all duration-300">
+          Criar Meu Currículo
+        </button>
+        <button onclick="scrollToTemplates()" class="btn-secondary px-8 py-3.5 rounded-lg font-medium text-sm tracking-wide transition-all duration-300">
+          Ver Templates
+        </button>
+      </div>
+      <div class="flex items-center justify-center gap-6 text-xs text-warm">
+        <div class="flex items-center gap-1.5"><span class="vinho">★★★★★</span><span class="font-semibold text-grafite">4.9</span></div>
+        <span class="text-pessego/30">·</span><span>+50 mil criados</span>
+        <span class="text-pessego/30">·</span><span>ATS-friendly</span>
+      </div>
+    </div>
+  </section>
+  <div class="divider-vinho"></div>
+  <section id="templates-section" class="max-w-5xl mx-auto px-6 py-20">
+    <div class="text-center mb-14">
+      <p class="vinho text-xs font-medium tracking-[3px] uppercase mb-3">Escolha seu estilo</p>
+      <h2 class="font-serif font-bold text-3xl text-grafite">Templates pensados para<br>passar no filtro do RH</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="group cursor-pointer" onclick="startEditor('classico')">
+        <div class="premium-card rounded-2xl p-5 vintage-shadow transition-all duration-500 group-hover:shadow-xl group-hover:-translate-y-1">
+          <div class="aspect-[3/4] bg-white rounded-xl mb-5 overflow-hidden relative border border-vinho/5 shadow-inner">
+            <div class="cv-classico p-5 scale-[0.35] origin-top-left" style="width:286%;height:286%">
+              <div class="cv-name" style="font-size:28px">João Silva</div>
+              <div class="cv-contact" style="font-size:10px">joao@email.com · (11) 98765-4321 · São Paulo, SP</div>
+              <div class="cv-section" style="font-size:10px;margin-top:14px;margin-bottom:6px">Experiência</div>
+              <div class="cv-item"><div class="cv-item-title" style="font-size:10px">Analista de Marketing</div><div class="cv-item-sub" style="font-size:9px">Empresa XYZ · 2022 — Presente</div><div class="cv-item-desc" style="font-size:9px">Gestão de campanhas digitais.</div></div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <div><h3 class="font-serif font-bold text-lg text-grafite">Clássico</h3><p class="text-xs text-warm mt-0.5">Elegante e atemporal</p></div>
+            <span class="tag-free px-3 py-1 rounded-full text-[10px] font-semibold tracking-wide">GRÁTIS</span>
+          </div>
+        </div>
+      </div>
+      <div class="group cursor-pointer" onclick="startEditor('moderno')">
+        <div class="premium-card rounded-2xl p-5 vintage-shadow transition-all duration-500 group-hover:shadow-xl group-hover:-translate-y-1">
+          <div class="aspect-[3/4] bg-white rounded-xl mb-5 overflow-hidden relative border border-vinho/5 shadow-inner">
+            <div class="cv-moderno p-5 scale-[0.35] origin-top-left" style="width:286%;height:286%">
+              <div class="cv-header" style="padding-bottom:12px;margin-bottom:16px;gap:14px">
+                <div class="cv-avatar" style="width:48px;height:48px;font-size:18px">JS</div>
+                <div><div class="cv-name" style="font-size:28px">João Silva</div><div class="cv-contact" style="font-size:9px">joao@email.com · São Paulo, SP</div></div>
+              </div>
+              <div class="cv-section" style="font-size:10px;margin-top:12px;margin-bottom:6px"><span style="width:16px"></span>Experiência</div>
+              <div class="cv-item" style="padding-left:10px;margin-bottom:8px"><div class="cv-item-title" style="font-size:10px">Analista de Marketing</div></div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <div><h3 class="font-serif font-bold text-lg text-grafite">Moderno</h3><p class="text-xs text-warm mt-0.5">Clean e contemporâneo</p></div>
+            <span class="tag-free px-3 py-1 rounded-full text-[10px] font-semibold tracking-wide">GRÁTIS</span>
+          </div>
+        </div>
+      </div>
+      <div class="group cursor-pointer" onclick="startEditor('executivo')">
+        <div class="premium-card rounded-2xl p-5 vintage-shadow transition-all duration-500 group-hover:shadow-xl group-hover:-translate-y-1">
+          <div class="aspect-[3/4] bg-grafite rounded-xl mb-5 overflow-hidden relative border border-vinho/10 shadow-inner">
+            <div class="cv-executivo p-5 scale-[0.35] origin-top-left" style="width:286%;height:286%">
+              <div class="cv-header" style="padding-bottom:14px;margin-bottom:14px"><div class="cv-name" style="font-size:32px">João Silva</div><div class="cv-contact" style="font-size:9px">joao@email.com · São Paulo, SP</div></div>
+              <div class="cv-section" style="font-size:9px;margin-top:12px;margin-bottom:6px">Experiência</div>
+              <div class="cv-item" style="margin-bottom:8px"><div class="cv-item-title" style="font-size:10px">Diretor de Marketing</div></div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <div><h3 class="font-serif font-bold text-lg text-grafite">Executivo</h3><p class="text-xs text-warm mt-0.5">Para cargos de liderança</p></div>
+            <span class="tag-premium px-3 py-1 rounded-full text-[10px] font-semibold tracking-wide">PREMIUM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="divider-vinho"></div>
+  <section id="como-funciona" class="max-w-4xl mx-auto px-6 py-20">
+    <div class="text-center mb-14">
+      <p class="vinho text-xs font-medium tracking-[3px] uppercase mb-3">Processo</p>
+      <h2 class="font-serif font-bold text-3xl text-grafite">Três passos, nenhuma complicação</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="text-center">
+        <div class="w-14 h-14 bg-pessego/30 rounded-2xl flex items-center justify-center mx-auto mb-5 border border-vinho/5">
+          <span class="font-serif font-bold vinho text-2xl">1</span>
+        </div>
+        <h3 class="font-serif font-bold text-lg text-grafite mb-2">Preencha</h3>
+        <p class="text-warm text-sm leading-relaxed">Editor guiado com campos inteligentes. Não precisa saber design.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-14 h-14 bg-pessego/30 rounded-2xl flex items-center justify-center mx-auto mb-5 border border-vinho/5">
+          <span class="font-serif font-bold vinho text-2xl">2</span>
+        </div>
+        <h3 class="font-serif font-bold text-lg text-grafite mb-2">Visualize</h3>
+        <p class="text-warm text-sm leading-relaxed">Seu currículo se forma enquanto você digita. Sem surpresas.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-14 h-14 bg-pessego/30 rounded-2xl flex items-center justify-center mx-auto mb-5 border border-vinho/5">
+          <span class="font-serif font-bold vinho text-2xl">3</span>
+        </div>
+        <h3 class="font-serif font-bold text-lg text-grafite mb-2">Baixe</h3>
+        <p class="text-warm text-sm leading-relaxed">PDF premium, anúncio grátis ou TXT simples. Você escolhe.</p>
+      </div>
+    </div>
+  </section>
+  <div class="divider-vinho"></div>
+  <section class="max-w-2xl mx-auto px-6 py-20">
+    <div class="text-center mb-10">
+      <p class="vinho text-xs font-medium tracking-[3px] uppercase mb-3">Flexibilidade</p>
+      <h2 class="font-serif font-bold text-3xl text-grafite">Baixe do seu jeito</h2>
+    </div>
+    <div class="bg-white rounded-3xl border border-vinho/8 vintage-shadow overflow-hidden">
+      <div class="bg-vinho p-8 text-center">
+        <div class="text-3xl mb-2">🎉</div>
+        <h3 class="font-serif font-bold text-xl text-pessego">Seu currículo está pronto</h3>
+        <p class="text-pessego/60 text-xs mt-1 tracking-wide">Escolha a opção que funciona para você</p>
+      </div>
+      <div class="p-6 space-y-3">
+        <div class="border border-vinho/15 bg-pessego-claro/40 rounded-2xl p-4 relative">
+          <div class="absolute top-3 right-3 bg-vinho text-pessego text-[10px] font-semibold px-2 py-0.5 rounded tracking-wide">RECOMENDADO</div>
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 bg-vinho/10 rounded-xl flex items-center justify-center text-lg shrink-0">💎</div>
+            <div class="flex-1">
+              <h4 class="font-serif font-bold text-grafite text-sm">PDF Premium — R$ 9,90</h4>
+              <ul class="text-[11px] text-warm mt-1.5 space-y-0.5">
+                <li class="flex items-center gap-1.5"><span class="vinho text-xs">✓</span> Download instantâneo</li>
+                <li class="flex items-center gap-1.5"><span class="vinho text-xs">✓</span> Sem anúncios para sempre</li>
+                <li class="flex items-center gap-1.5"><span class="vinho text-xs">✓</span> Todos os templates</li>
+              </ul>
+            </div>
+          </div>
+          <button class="mt-3 w-full py-2.5 bg-vinho text-pessego rounded-xl font-medium text-sm tracking-wide hover:bg-vinho-claro transition-colors">Quero Premium</button>
+        </div>
+        <div class="border border-vinho/10 bg-pessego/10 rounded-2xl p-4">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 bg-pessego/40 rounded-xl flex items-center justify-center text-lg shrink-0">▶️</div>
+            <div class="flex-1">
+              <h4 class="font-serif font-bold text-grafite text-sm">Assistir Anúncio — Grátis</h4>
+              <ul class="text-[11px] text-warm mt-1.5 space-y-0.5">
+                <li class="flex items-center gap-1.5"><span class="vinho text-xs">✓</span> PDF profissional completo</li>
+                <li class="flex items-center gap-1.5"><span class="vinho text-xs">✓</span> Apenas 15 segundos</li>
+                <li class="flex items-center gap-1.5"><span class="vinho text-xs">✓</span> Um clique e pronto</li>
+              </ul>
+            </div>
+          </div>
+          <button class="mt-3 w-full py-2.5 bg-pessego text-vinho rounded-xl font-medium text-sm tracking-wide hover:bg-pessego/80 transition-colors">Assistir Anúncio e Baixar</button>
+        </div>
+        <div class="border border-vinho/5 rounded-2xl p-4">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 bg-creme rounded-xl flex items-center justify-center text-lg shrink-0">📄</div>
+            <div class="flex-1">
+              <h4 class="font-serif font-bold text-grafite text-sm">TXT Simples — Grátis</h4>
+              <p class="text-[11px] text-warm mt-1">Formato básico, sem formatação. Ideal para copiar e colar.</p>
+            </div>
+          </div>
+          <button class="mt-3 w-full py-2.5 bg-creme text-warm rounded-xl font-medium text-sm tracking-wide hover:bg-papel transition-colors border border-vinho/8">Baixar em TXT</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="divider-vinho"></div>
+  <section id="blog-section" class="max-w-5xl mx-auto px-6 py-20">
+    <div class="text-center mb-14">
+      <p class="vinho text-xs font-medium tracking-[3px] uppercase mb-3">Conteúdo</p>
+      <h2 class="font-serif font-bold text-3xl text-grafite">Dicas para sua carreira</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="bg-white rounded-2xl border border-vinho/5 overflow-hidden cursor-pointer hover:shadow-lg transition-all duration-500 group" onclick="showArticle('primeiro')">
+        <div class="h-36 bg-pessego/40 flex items-center justify-center text-3xl group-hover:scale-105 transition-transform duration-500">🎯</div>
+        <div class="p-5">
+          <span class="text-[10px] font-semibold vinho bg-pessego/20 px-2.5 py-1 rounded-full tracking-wide">Primeiro Emprego</span>
+          <h3 class="font-serif font-bold text-grafite text-sm mt-3 leading-snug">Como Fazer um Currículo Sem Experiência</h3>
+          <p class="text-xs text-warm mt-2 leading-relaxed">Guia completo para quem está começando e não sabe o que colocar.</p>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl border border-vinho/5 overflow-hidden cursor-pointer hover:shadow-lg transition-all duration-500 group" onclick="showArticle('ats')">
+        <div class="h-36 bg-vinho/10 flex items-center justify-center text-3xl group-hover:scale-105 transition-transform duration-500">🤖</div>
+        <div class="p-5">
+          <span class="text-[10px] font-semibold vinho bg-pessego/20 px-2.5 py-1 rounded-full tracking-wide">Tecnologia</span>
+          <h3 class="font-serif font-bold text-grafite text-sm mt-3 leading-snug">O que é Currículo ATS e Como Passar no Robô do RH</h3>
+          <p class="text-xs text-warm mt-2 leading-relaxed">90% das empresas usam. Aprenda a vencer o sistema.</p>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl border border-vinho/5 overflow-hidden cursor-pointer hover:shadow-lg transition-all duration-500 group" onclick="showArticle('ingles')">
+        <div class="h-36 bg-pessego/30 flex items-center justify-center text-3xl group-hover:scale-105 transition-transform duration-500">🌍</div>
+        <div class="p-5">
+          <span class="text-[10px] font-semibold vinho bg-pessego/20 px-2.5 py-1 rounded-full tracking-wide">Internacional</span>
+          <h3 class="font-serif font-bold text-grafite text-sm mt-3 leading-snug">Como Fazer Currículo em Inglês</h3>
+          <p class="text-xs text-warm mt-2 leading-relaxed">Guia completo com traduções e modelos prontos.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <footer class="bg-grafite text-warm/60 py-14">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 bg-vinho rounded-lg flex items-center justify-center text-pessego font-serif font-bold text-sm">C</div>
+          <div class="flex flex-col">
+            <span class="font-serif font-bold text-pessego/90 text-sm leading-none">urrículom</span>
+            <span class="text-[8px] text-warm/40 tracking-[2px] uppercase">Curriculum Vitae</span>
+          </div>
+        </div>
+        <div class="flex gap-6 text-xs tracking-wide">
+          <span class="hover:text-pessego cursor-pointer transition-colors">Sobre</span>
+          <span class="hover:text-pessego cursor-pointer transition-colors">Blog</span>
+          <span class="hover:text-pessego cursor-pointer transition-colors">Privacidade</span>
+          <span class="hover:text-pessego cursor-pointer transition-colors">Termos</span>
+          <span class="hover:text-pessego cursor-pointer transition-colors">Contato</span>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 border-t border-warm/10 text-center">
+        <p class="text-[10px] text-warm/30">© 2026 Currículom. Feito com cuidado para quem leva a carreira a sério.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+<div id="page-editor" class="hidden fade-in">
+  <nav class="bg-creme/90 backdrop-blur-md border-b border-vinho-light sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <div class="w-8 h-8 bg-vinho rounded-lg flex items-center justify-center text-pessego font-serif font-bold text-sm">C</div>
+        <span class="font-serif font-bold vinho text-sm">urrículom</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="editor-template-badge" class="px-3 py-1 bg-pessego/20 vinho text-[11px] rounded-full font-medium tracking-wide">Clássico</span>
+        <button onclick="goToDownload()" class="px-4 py-2 bg-vinho text-pessego rounded-lg text-xs font-medium tracking-wide hover:bg-vinho-claro transition-colors">Finalizar</button>
+      </div>
+    </div>
+  </nav>
+  <div class="max-w-7xl mx-auto flex flex-col lg:flex-row min-h-screen">
+    <div class="flex-1 p-6 lg:p-8 overflow-y-auto" style="max-height:calc(100vh - 56px)">
+      <div class="mb-6">
+        <p class="vinho text-[10px] font-medium tracking-[3px] uppercase mb-1">Editor</p>
+        <h2 class="font-serif font-bold text-2xl text-grafite">Preencha seus dados</h2>
+      </div>
+      <div class="bg-white rounded-2xl border border-vinho/5 p-5 mb-4 vintage-shadow">
+        <h3 class="font-serif font-bold text-grafite text-sm mb-4 flex items-center gap-2">
+          <span class="w-6 h-6 bg-pessego/30 rounded-lg flex items-center justify-center text-xs">👤</span>Dados Pessoais
+        </h3>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="col-span-2">
+            <label class="text-[11px] text-warm font-medium tracking-wide uppercase">Nome Completo</label>
+            <input type="text" id="inp-nome" class="w-full mt-1.5 px-4 py-2.5 bg-creme border border-vinho/8 rounded-xl text-sm text-grafite placeholder-warm/50 transition-all" placeholder="João da Silva" oninput="updatePreview()">
+          </div>
+          <div>
+            <label class="text-[11px] text-warm font-medium tracking-wide uppercase">E-mail</label>
+            <input type="email" id="inp-email" class="w-full mt-1.5 px-4 py-2.5 bg-creme border border-vinho/8 rounded-xl text-sm text-grafite placeholder-warm/50 transition-all" placeholder="joao@email.com" oninput="updatePreview()">
+          </div>
+          <div>
+            <label class="text-[11px] text-warm font-medium tracking-wide uppercase">Telefone</label>
+            <input type="text" id="inp-telefone" class="w-full mt-1.5 px-4 py-2.5 bg-creme border border-vinho/8 rounded-xl text-sm text-grafite placeholder-warm/50 transition-all" placeholder="(11) 98765-4321" oninput="updatePreview()">
+          </div>
+          <div class="col-span-2">
+            <label class="text-[11px] text-warm font-medium tracking-wide uppercase">Cidade / Estado</label>
+            <input type="text" id="inp-cidade" class="w-full mt-1.5 px-4 py-2.5 bg-creme border border-vinho/8 rounded-xl text-sm text-grafite placeholder-warm/50 transition-all" placeholder="São Paulo, SP" oninput="updatePreview()">
+          </div>
+          <div class="col-span-2">
+            <label class="text-[11px] text-warm font-medium tracking-wide uppercase">LinkedIn <span class="text-warm/40">(opcional)</span></label>
+            <input type="text" id="inp-linkedin" class="w-full mt-1.5 px-4 py-2.5 bg-creme border border-vinho/8 rounded-xl text-sm text-grafite placeholder-warm/50 transition-all" placeholder="linkedin.com/in/joao-silva" oninput="updatePreview()">
+          </div>
+          <div class="col-span-2">
+            <label class="text-[11px] text-warm font-medium tracking-wide uppercase">Resumo Profissional</label>
+            <textarea id="inp-resumo" rows="3" class="w-full mt-1.5 px-4 py-2.5 bg-creme border border-vinho/8 rounded-xl text-sm text-grafite placeholder-warm/50 resize-none transition-all" placeholder="Breve resumo sobre você e seus objetivos..." oninput="updatePreview()"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-vinho/5 p-5 mb-4 vintage-shadow">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-serif font-bold text-grafite text-sm flex items-center gap-2">
+            <span class="w-6 h-6 bg-pessego/30 rounded-lg flex items-center justify-center text-xs">💼</span>Experiência Profissional
+          </h3>
+          <button onclick="addExperience()" class="text-xs text-vinho font-medium hover:text-vinho-claro transition-colors tracking-wide">+ Adicionar</button>
+        </div>
+        <div id="experiences-container"></div>
+      </div>
+      <div class="bg-white rounded-2xl border border-vinho/5 p-5 mb-4 vintage-shadow">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-serif font-bold text-grafite text-sm flex items-center gap-2">
+            <span class="w-6 h-6 bg-pessego/30 rounded-lg flex items-center justify-center text-xs">🎓</span>Formação Acadêmica
+          </h3>
+          <button onclick="addEducation()" class="text-xs text-vinho font-medium hover:text-vinho-claro transition-colors tracking-wide">+ Adicionar</button>
+        </div>
+        <div id="education-container"></div>
+      </div>
+      <div class="bg-white rounded-2xl border border-vinho/5 p-5 mb-4 vintage-shadow">
+        <h3 class="font-serif font-bold text-grafite text-sm mb-4 flex items-center gap-2">
+          <span class="w-6 h-6 bg-pessego/30 rounded-lg flex items-center justify-center text-xs">⭐</span>Habilidades
+        </h3>
+        <div class="flex flex-wrap gap-2 mb-3" id="skills-tags"></div>
+        <div class="flex gap-2">
+          <input type="text" id="inp-skill" class="flex-1 px-4 py-2.5 bg-creme border border-vinho/8 rounded-xl text-sm text-grafite placeholder-warm/50 transition-all" placeholder="Ex: Excel, Inglês, Liderança..." onkeypress="if(event.key==='Enter')addSkill()">
+          <button onclick="addSkill()" class="px-5 py-2.5 bg-vinho text-pessego rounded-xl text-xs font-medium tracking-wide hover:bg-vinho-claro transition-colors">Adicionar</button>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-vinho/5 p-5 mb-8 vintage-shadow">
+        <h3 class="font-serif font-bold text-grafite text-sm mb-4 flex items-center gap-2">
+          <span class="w-6 h-6 bg-pessego/30 rounded-lg flex items-center justify-center text-xs">🌐</span>Idiomas
+        </h3>
+        <div id="languages-container" class="space-y-2"></div>
+        <button onclick="addLanguage()" class="mt-3 text-xs text-vinho font-medium hover:text-vinho-claro transition-colors tracking-wide">+ Adicionar idioma</button>
+      </div>
+    </div>
+    <div class="hidden lg:block w-[420px] bg-papel border-l border-vinho/5 p-6 sticky top-14" style="height:calc(100vh - 56px);overflow-y:auto">
+      <div class="text-[10px] text-warm mb-3 text-center tracking-[2px] uppercase font-medium">Preview ao vivo</div>
+      <div id="cv-preview-container" class="bg-white rounded-xl overflow-hidden vintage-shadow"></div>
+      <div class="mt-4 p-4 bg-pessego/10 border border-vinho/5 rounded-xl">
+        <p class="text-[10px] text-vinho/60 text-center tracking-wide uppercase font-medium mb-2">Anúncio</p>
+        <div class="h-14 bg-pessego/20 rounded-lg flex items-center justify-center text-warm/40 text-xs">300 x 250</div>
+      </div>
+    </div>
+  </div>
+  <button onclick="toggleMobilePreview()" class="lg:hidden fixed bottom-5 right-5 w-12 h-12 bg-vinho text-pessego rounded-full shadow-lg flex items-center justify-center z-50 hover:bg-vinho-claro transition-colors">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+  </button>
+  <div id="mobile-preview" class="hidden fixed inset-0 bg-grafite/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-sm w-full max-h-[85vh] overflow-y-auto p-5">
+      <div class="flex justify-between items-center mb-4">
+        <span class="font-serif font-bold text-grafite text-sm">Preview</span>
+        <button onclick="toggleMobilePreview()" class="text-warm hover:text-grafite transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <div id="cv-preview-mobile"></div>
+    </div>
+  </div>
+</div>
+<div id="page-download" class="hidden fade-in min-h-screen bg-papel flex items-center justify-center p-4">
+  <div class="max-w-md w-full">
+    <div class="bg-white rounded-3xl border border-vinho/5 vintage-shadow overflow-hidden">
+      <div class="bg-vinho p-6 text-center">
+        <div class="text-3xl mb-2">🎉</div>
+        <h3 class="font-serif font-bold text-xl text-pessego">Seu currículo está pronto</h3>
+        <p class="text-pessego/60 text-xs mt-1 tracking-wide">Escolha a opção que funciona para você</p>
+      </div>
+      <div class="p-5 space-y-3">
+        <div class="border border-vinho/15 bg-pessego-claro/40 rounded-2xl p-4 relative">
+          <div class="absolute top-3 right-3 bg-vinho text-pessego text-[10px] font-semibold px-2 py-0.5 rounded tracking-wide">RECOMENDADO</div>
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 bg-vinho/10 rounded-xl flex items-center justify-center text-lg shrink-0">💎</div>
+            <div class="flex-1">
+              <h4 class="font-serif font-bold text-grafite text-sm">PDF Premium — R$ 9,90</h4>
+              <ul class="text-[11px] text-warm mt-1.5 space-y-0.5">
+                <li class="flex items-center gap-1.5"><span class="vinho text-xs">✓</span> Download instantâneo</li>
+                <li class="flex items-center gap-1.5"><span class="vinho text-xs">✓</span> Sem anúncios para sempre</li>
+                <li class="flex items-center gap-1.5"><span class="vinho text-xs">✓</span> Todos os templates</li>
+              </ul>
+            </div>
+          </div>
+          <button onclick="downloadPremium()" class="mt-3 w-full py-2.5 bg-vinho text-pessego rounded-xl font-medium text-sm tracking-wide hover:bg-vinho-claro transition-colors">Quero Premium</button>
+        </div>
+        <div class="border border-vinho/10 bg-pessego/10 rounded-2xl p-4">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 bg-pessego/40 rounded-xl flex items-center justify-center text-lg shrink-0">▶️</div>
+            <div class="flex-1">
+              <h4 class="font-serif font-bold text-grafite text-sm">Assistir Anúncio — Grátis</h4>
+              <ul class="text-[11px] text-warm mt-1.5 space-y-0.5">
+                <li class="flex items-center gap-1.5"><span class="vinho text-xs">✓</span> PDF profissional completo</li>
+                <li class="flex items-center gap-1.5"><span class="vinho text-xs">✓</span> Apenas 15 segundos</li>
+                <li class="flex items-center gap-1.5"><span class="vinho text-xs">✓</span> Um clique e pronto</li>
+              </ul>
+            </div>
+          </div>
+          <button onclick="watchAd()" class="mt-3 w-full py-2.5 bg-pessego text-vinho rounded-xl font-medium text-sm tracking-wide hover:bg-pessego/80 transition-colors">Assistir Anúncio e Baixar</button>
+        </div>
+        <div class="border border-vinho/5 rounded-2xl p-4">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 bg-creme rounded-xl flex items-center justify-center text-lg shrink-0">📄</div>
+            <div class="flex-1">
+              <h4 class="font-serif font-bold text-grafite text-sm">TXT Simples — Grátis</h4>
+              <p class="text-[11px] text-warm mt-1">Formato básico, sem formatação.</p>
+            </div>
+          </div>
+          <button onclick="downloadTXT()" class="mt-3 w-full py-2.5 bg-creme text-warm rounded-xl font-medium text-sm tracking-wide hover:bg-papel transition-colors border border-vinho/8">Baixar em TXT</button>
+        </div>
+      </div>
+      <div class="px-5 pb-4">
+        <button onclick="backToEditor()" class="w-full py-2 text-warm/50 text-xs hover:text-warm transition-colors tracking-wide">← Voltar ao editor</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-ad" class="hidden fixed inset-0 bg-grafite z-50 flex items-center justify-center">
+  <div class="text-center text-pessego max-w-sm px-6">
+    <div class="text-5xl mb-5">📺</div>
+    <h3 class="font-serif font-bold text-2xl mb-2">Anúncio em andamento</h3>
+    <p class="text-warm/60 text-sm mb-8">Assista para liberar seu download gratuito</p>
+    <div class="w-56 h-1.5 bg-warm/20 rounded-full mx-auto mb-6 overflow-hidden">
+      <div id="ad-progress" class="h-full bg-pessego rounded-full transition-all duration-1000" style="width:0%"></div>
+    </div>
+    <p class="font-serif font-bold text-4xl text-pessego ad-countdown"><span id="ad-timer">15</span><span class="text-lg text-warm/40">s</span></p>
+    <p class="text-[10px] text-warm/30 mt-6 tracking-wide">Você está apoiando o Currículom</p>
+  </div>
+</div>
+
+<div id="article-modal" class="hidden fixed inset-0 bg-grafite/50 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+  <div class="bg-white rounded-2xl max-w-lg w-full max-h-[80vh] overflow-y-auto">
+    <div class="p-6">
+      <div class="flex justify-between items-start mb-4">
+        <span id="article-tag" class="text-[10px] font-semibold px-2.5 py-1 rounded-full tracking-wide"></span>
+        <button onclick="closeArticle()" class="text-warm hover:text-grafite transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <h2 id="article-title" class="font-serif font-bold text-xl text-grafite mb-4 leading-snug"></h2>
+      <div id="article-content" class="text-sm text-warm space-y-3 leading-relaxed"></div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+let currentTemplate='classico',experiences=[],educations=[],skills=[],languages=[];
+const defaultData={nome:'João da Silva',email:'joao.silva@email.com',telefone:'(11) 98765-4321',cidade:'São Paulo, SP',linkedin:'linkedin.com/in/joaosilva',resumo:'Profissional dedicado com 3 anos de experiência em marketing digital. Especialista em gestão de campanhas, análise de métricas e criação de conteúdo. Busco oportunidades para crescer e agregar valor à equipe.'};
+
+function hideAll(){document.getElementById('page-home').classList.add('hidden');document.getElementById('page-editor').classList.add('hidden');document.getElementById('page-download').classList.add('hidden');document.getElementById('page-ad').classList.add('hidden');}
+function goHome(){hideAll();document.getElementById('page-home').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function scrollToTemplates(){document.getElementById('templates-section').scrollIntoView({behavior:'smooth'});}
+function scrollToComoFunciona(){document.getElementById('como-funciona').scrollIntoView({behavior:'smooth'});}
+function scrollToBlog(){document.getElementById('blog-section').scrollIntoView({behavior:'smooth'});}
+
+function startEditor(template){
+  currentTemplate=template;hideAll();document.getElementById('page-editor').classList.remove('hidden');
+  const names={classico:'Clássico',moderno:'Moderno',executivo:'Executivo'};
+  document.getElementById('editor-template-badge').textContent=names[template];
+  document.getElementById('inp-nome').value=defaultData.nome;document.getElementById('inp-email').value=defaultData.email;
+  document.getElementById('inp-telefone').value=defaultData.telefone;document.getElementById('inp-cidade').value=defaultData.cidade;
+  document.getElementById('inp-linkedin').value=defaultData.linkedin;document.getElementById('inp-resumo').value=defaultData.resumo;
+  experiences=[{cargo:'Analista de Marketing Digital',empresa:'Empresa XYZ Ltda',inicio:'2022',fim:'Presente',descricao:'Gestão de campanhas no Google Ads e Meta Ads. Aumento de 40% no ROI das campanhas em 6 meses. Análise de métricas e relatórios semanais para diretoria.'}];
+  renderExperiences();educations=[{curso:'Bacharelado em Marketing',instituicao:'Universidade de São Paulo',inicio:'2018',fim:'2022'}];
+  renderEducations();skills=['Marketing Digital','Google Ads','Meta Ads','Excel Avançado','Copywriting','Análise de Dados'];
+  renderSkills();languages=[{idioma:'Português',nivel:'Nativo'},{idioma:'Inglês',nivel:'Avançado'}];
+  renderLanguages();updatePreview();
+}
+
+function addExperience(){experiences.push({cargo:'',empresa:'',inicio:'',fim:'',descricao:''});renderExperiences();}
+function removeExperience(i){experiences.splice(i,1);renderExperiences();updatePreview();}
+function renderExperiences(){
+  const container=document.getElementById('experiences-container');
+  container.innerHTML=experiences.map((exp,i)=>`<div class="bg-creme rounded-xl p-3.5 mb-2.5 border border-vinho/5"><div class="grid grid-cols-2 gap-2.5"><div class="col-span-2"><input class="w-full px-3 py-2 bg-white border border-vinho/5 rounded-lg text-xs text-grafite placeholder-warm/40" placeholder="Cargo" value="${exp.cargo}" oninput="experiences[${i}].cargo=this.value;updatePreview()"></div><div class="col-span-2"><input class="w-full px-3 py-2 bg-white border border-vinho/5 rounded-lg text-xs text-grafite placeholder-warm/40" placeholder="Empresa" value="${exp.empresa}" oninput="experiences[${i}].empresa=this.value;updatePreview()"></div><div><input class="w-full px-3 py-2 bg-white border border-vinho/5 rounded-lg text-xs text-grafite placeholder-warm/40" placeholder="Início" value="${exp.inicio}" oninput="experiences[${i}].inicio=this.value;updatePreview()"></div><div><input class="w-full px-3 py-2 bg-white border border-vinho/5 rounded-lg text-xs text-grafite placeholder-warm/40" placeholder="Fim" value="${exp.fim}" oninput="experiences[${i}].fim=this.value;updatePreview()"></div><div class="col-span-2"><textarea class="w-full px-3 py-2 bg-white border border-vinho/5 rounded-lg text-xs text-grafite placeholder-warm/40 resize-none" rows="2" placeholder="Descrição das atividades..." oninput="experiences[${i}].descricao=this.value;updatePreview()">${exp.descricao}</textarea></div></div><button onclick="removeExperience(${i})" class="mt-1 text-[10px] text-vinho/60 hover:text-vinho transition-colors tracking-wide">Remover</button></div>`).join('');
+}
+
+function addEducation(){educations.push({curso:'',instituicao:'',inicio:'',fim:''});renderEducations();}
+function removeEducation(i){educations.splice(i,1);renderEducations();updatePreview();}
+function renderEducations(){
+  const container=document.getElementById('education-container');
+  container.innerHTML=educations.map((edu,i)=>`<div class="bg-creme rounded-xl p-3.5 mb-2.5 border border-vinho/5"><div class="grid grid-cols-2 gap-2.5"><div class="col-span-2"><input class="w-full px-3 py-2 bg-white border border-vinho/5 rounded-lg text-xs text-grafite placeholder-warm/40" placeholder="Curso" value="${edu.curso}" oninput="educations[${i}].curso=this.value;updatePreview()"></div><div class="col-span-2"><input class="w-full px-3 py-2 bg-white border border-vinho/5 rounded-lg text-xs text-grafite placeholder-warm/40" placeholder="Instituição" value="${edu.instituicao}" oninput="educations[${i}].instituicao=this.value;updatePreview()"></div><div><input class="w-full px-3 py-2 bg-white border border-vinho/5 rounded-lg text-xs text-grafite placeholder-warm/40" placeholder="Início" value="${edu.inicio}" oninput="educations[${i}].inicio=this.value;updatePreview()"></div><div><input class="w-full px-3 py-2 bg-white border border-vinho/5 rounded-lg text-xs text-grafite placeholder-warm/40" placeholder="Fim" value="${edu.fim}" oninput="educations[${i}].fim=this.value;updatePreview()"></div></div><button onclick="removeEducation(${i})" class="mt-1 text-[10px] text-vinho/60 hover:text-vinho transition-colors tracking-wide">Remover</button></div>`).join('');
+}
+
+function addSkill(){const input=document.getElementById('inp-skill');if(input.value.trim()){skills.push(input.value.trim());input.value='';renderSkills();updatePreview();}}
+function removeSkill(i){skills.splice(i,1);renderSkills();updatePreview();}
+function renderSkills(){document.getElementById('skills-tags').innerHTML=skills.map((s,i)=>`<span class="inline-flex items-center gap-1 px-3 py-1.5 bg-pessego/20 text-vinho rounded-lg text-[11px] font-medium tracking-wide">${s}<button onclick="removeSkill(${i})" class="hover:text-vinho-claro ml-0.5">×</button></span>`).join('');}
+
+function addLanguage(){languages.push({idioma:'',nivel:'Básico'});renderLanguages();}
+function removeLanguage(i){languages.splice(i,1);renderLanguages();updatePreview();}
+function renderLanguages(){
+  const container=document.getElementById('languages-container');
+  container.innerHTML=languages.map((lang,i)=>`<div class="flex gap-2 items-center"><input class="flex-1 px-3 py-2 bg-creme border border-vinho/5 rounded-lg text-xs text-grafite placeholder-warm/40" placeholder="Idioma" value="${lang.idioma}" oninput="languages[${i}].idioma=this.value;updatePreview()"><select class="px-3 py-2 bg-creme border border-vinho/5 rounded-lg text-xs text-grafite" onchange="languages[${i}].nivel=this.value;updatePreview()"><option ${lang.nivel==='Básico'?'selected':''}>Básico</option><option ${lang.nivel==='Intermediário'?'selected':''}>Intermediário</option><option ${lang.nivel==='Avançado'?'selected':''}>Avançado</option><option ${lang.nivel==='Fluente'?'selected':''}>Fluente</option><option ${lang.nivel==='Nativo'?'selected':''}>Nativo</option></select><button onclick="removeLanguage(${i})" class="text-vinho/40 hover:text-vinho text-xs transition-colors px-1">×</button></div>`).join('');
+}
+
+function updatePreview(){
+  const nome=document.getElementById('inp-nome').value||'Seu Nome';
+  const email=document.getElementById('inp-email').value;
+  const telefone=document.getElementById('inp-telefone').value;
+  const cidade=document.getElementById('inp-cidade').value;
+  const linkedin=document.getElementById('inp-linkedin').value;
+  const resumo=document.getElementById('inp-resumo').value;
+  let contactInfo=[];if(email)contactInfo.push(email);if(telefone)contactInfo.push(telefone);if(cidade)contactInfo.push(cidade);if(linkedin)contactInfo.push(linkedin);
+  const contactLine=contactInfo.join(' · ');
+  let html=`<div class="cv-${currentTemplate}">`;
+  if(currentTemplate==='moderno'){
+    html+=`<div class="cv-header"><div class="cv-avatar">${nome.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase()}</div><div><div class="cv-name">${nome}</div><div class="cv-contact">${contactLine}</div></div></div>`;
+  }else if(currentTemplate==='executivo'){
+    html+=`<div class="cv-header"><div class="cv-name">${nome}</div><div class="cv-contact">${contactLine}</div></div>`;
+  }else{
+    html+=`<div class="cv-header"><div class="cv-name">${nome}</div><div class="cv-contact">${contactLine}</div></div>`;
+  }
+  if(resumo){html+=`<div class="cv-section">Resumo Profissional</div><div class="cv-resumo">${resumo}</div>`;}
+  if(experiences.length>0){html+=`<div class="cv-section">Experiência Profissional</div>`;experiences.forEach(exp=>{if(exp.cargo||exp.empresa){html+=`<div class="cv-item"><div class="cv-item-title">${exp.cargo}${exp.empresa?' — '+exp.empresa:''}</div><div class="cv-item-sub">${exp.inicio}${exp.fim?' — '+exp.fim:''}</div>${exp.descricao?`<div class="cv-item-desc">${exp.descricao}</div>`:''}</div>`;}});}
+  if(educations.length>0){html+=`<div class="cv-section">Formação Acadêmica</div>`;educations.forEach(edu=>{if(edu.curso||edu.instituicao){html+=`<div class="cv-item"><div class="cv-item-title">${edu.curso}${edu.instituicao?' — '+edu.instituicao:''}</div><div class="cv-item-sub">${edu.inicio}${edu.fim?' — '+edu.fim:''}</div></div>`;}});}
+  if(skills.length>0){html+=`<div class="cv-section">Habilidades</div><div>`;skills.forEach(s=>html+=`<span class="cv-skill">${s}</span>`);html+=`</div>`;}
+  if(languages.length>0){html+=`<div class="cv-section">Idiomas</div>`;languages.forEach(lang=>{if(lang.idioma){html+=`<div class="cv-item"><div class="cv-item-title">${lang.idioma} — ${lang.nivel}</div></div>`;}});}
+  html+=`</div>`;
+  document.getElementById('cv-preview-container').innerHTML=html;
+  document.getElementById('cv-preview-mobile').innerHTML=html;
+}
+
+function toggleMobilePreview(){document.getElementById('mobile-preview').classList.toggle('hidden');}
+function goToDownload(){hideAll();document.getElementById('page-download').classList.remove('hidden');}
+function backToEditor(){hideAll();document.getElementById('page-editor').classList.remove('hidden');}
+
+function downloadPremium(){alert('💎 Redirecionando para pagamento...\n\nNa versão real, aqui abriria Stripe/PayPal para pagamento e download automático após confirmação.');generatePDF();}
+
+function watchAd(){
+  hideAll();document.getElementById('page-ad').classList.remove('hidden');
+  let timeLeft=15;const timer=document.getElementById('ad-timer');const progress=document.getElementById('ad-progress');
+  const interval=setInterval(()=>{timeLeft--;timer.textContent=timeLeft;progress.style.width=((15-timeLeft)/15*100)+'%';
+    if(timeLeft<=0){clearInterval(interval);document.getElementById('page-ad').classList.add('hidden');generatePDF();alert('✅ Anúncio concluído! Seu PDF está sendo baixado.\n\n💰 Você acabou de gerar receita de aproximadamente R$ 0,15 para o Currículom!');}
+  },1000);
+}
+
+function downloadTXT(){
+  const nome=document.getElementById('inp-nome').value||'curriculo';
+  const content=generateTXTContent();
+  const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=`curriculo-${nome.toLowerCase().replace(/\s+/g,'-')}.txt`;a.click();URL.revokeObjectURL(url);
+}
+
+function generateTXTContent(){
+  const nome=document.getElementById('inp-nome').value||'Seu Nome';
+  const email=document.getElementById('inp-email').value;
+  const telefone=document.getElementById('inp-telefone').value;
+  const cidade=document.getElementById('inp-cidade').value;
+  const linkedin=document.getElementById('inp-linkedin').value;
+  const resumo=document.getElementById('inp-resumo').value;
+  let txt=`${nome.toUpperCase()}\n`;txt+=`${email} | ${telefone}\n`;txt+=`${cidade}${linkedin?' | '+linkedin:''}\n`;txt+=`\n${'='.repeat(50)}\n\n`;
+  if(resumo){txt+=`RESUMO PROFISSIONAL\n${resumo}\n\n`;}
+  if(experiences.length>0){txt+=`EXPERIÊNCIA PROFISSIONAL\n${'-'.repeat(30)}\n`;experiences.forEach(exp=>{txt+=`\n${exp.cargo}\n${exp.empresa} | ${exp.inicio} - ${exp.fim}\n${exp.descricao}\n`;});txt+=`\n`;}
+  if(educations.length>0){txt+=`FORMAÇÃO ACADÊMICA\n${'-'.repeat(30)}\n`;educations.forEach(edu=>{txt+=`\n${edu.curso}\n${edu.instituicao} | ${edu.inicio} - ${edu.fim}\n`;});txt+=`\n`;}
+  if(skills.length>0){txt+=`HABILIDADES\n${skills.join(', ')}\n\n`;}
+  if(languages.length>0){txt+=`IDIOMAS\n`;languages.forEach(lang=>{txt+=`${lang.idioma}: ${lang.nivel}\n`;});}
+  txt+=`\n${'='.repeat(50)}\n`;txt+=`Gerado por Currículom - curriculomon.com\n`;
+  return txt;
+}
+
+async function generatePDF(){
+  const {jsPDF}=window.jspdf;
+  const element=document.getElementById('cv-preview-container').firstElementChild;
+  if(!element)return;
+  try{
+    const canvas=await html2canvas(element,{scale:2,useCORS:true,backgroundColor:'#ffffff'});
+    const imgData=canvas.toDataURL('image/png');
+    const pdf=new jsPDF('p','mm','a4');
+    const pdfWidth=pdf.internal.pageSize.getWidth();
+    const pdfHeight=pdf.internal.pageSize.getHeight();
+    const imgWidth=canvas.width;
+    const imgHeight=canvas.height;
+    const ratio=Math.min(pdfWidth/imgWidth,pdfHeight/imgHeight);
+    const imgX=(pdfWidth-imgWidth*ratio)/2;
+    pdf.addImage(imgData,'PNG',imgX,10,imgWidth*ratio,imgHeight*ratio);
+    const nome=document.getElementById('inp-nome').value||'curriculo';
+    pdf.save(`curriculo-${nome.toLowerCase().replace(/\s+/g,'-')}.pdf`);
+  }catch(e){console.error(e);alert('Erro ao gerar PDF. Tente novamente.');}
+}
+
+const articles={
+  primeiro:{tag:'<span class="text-[10px] font-semibold vinho bg-pessego/20 px-2.5 py-1 rounded-full tracking-wide">Primeiro Emprego</span>',title:'Como Fazer um Currículo Sem Experiência',content:'<p>Conseguir o primeiro emprego é um desafio, mas não é impossível. O segredo está em como você apresenta suas qualificações.</p><p><strong>1. Destaque projetos e voluntariados</strong><br>Mesmo sem experiência formal, projetos acadêmicos, trabalhos voluntários ou iniciativas pessoais contam muito.</p><p><strong>2. Foque em habilidades transferíveis</strong><br>Comunicação, trabalho em equipe, organização e proatividade são altamente valorizadas.</p><p><strong>3. Use o formato funcional</strong><br>Em vez de listar experiências, organize por competências e habilidades.</p><p><strong>4. Inclua cursos e certificações</strong><br>Plataformas como Coursera, Udemy e LinkedIn Learning oferecem cursos gratuitos.</p><p><strong>5. Seja honesto</strong><br>Nunca invente experiências. Recrutadores percebem.</p>'},
+  ats:{tag:'<span class="text-[10px] font-semibold vinho bg-pessego/20 px-2.5 py-1 rounded-full tracking-wide">Tecnologia</span>',title:'O que é Currículo ATS e Como Passar no Robô do RH',content:'<p>ATS (Applicant Tracking System) é o software que 90% das grandes empresas usam para filtrar currículos antes que um humano os veja.</p><p><strong>Como funciona?</strong><br>O sistema lê seu currículo, extrai palavras-chave e compara com a descrição da vaga. Se não houver correspondência, você é eliminado.</p><p><strong>Dicas para passar:</strong></p><p>• Use palavras-chave da vaga no seu currículo<br>• Evite tabelas, gráficos e colunas complexas<br>• Use fontes padrão (Arial, Calibri, Times New Roman)<br>• Salve em PDF ou DOCX<br>• Não use cabeçalhos e rodapés<br>• Evite imagens e ícones</p><p>O Currículom já otimiza seus templates para passar nos principais ATS do mercado.</p>'},
+  ingles:{tag:'<span class="text-[10px] font-semibold vinho bg-pessego/20 px-2.5 py-1 rounded-full tracking-wide">Internacional</span>',title:'Como Fazer Currículo em Inglês: Guia Completo',content:'<p>Um currículo em inglês bem feito pode abrir portas para oportunidades internacionais e empresas multinacionais.</p><p><strong>Estrutura recomendada:</strong></p><p>• <strong>Contact Information:</strong> Nome, e-mail, telefone com código do país, LinkedIn<br>• <strong>Professional Summary:</strong> Resumo de 3-4 linhas sobre sua carreira<br>• <strong>Work Experience:</strong> Use verbos de ação (managed, developed, increased)<br>• <strong>Education:</strong> Formação acadêmica<br>• <strong>Skills:</strong> Habilidades técnicas e comportamentais</p><p><strong>Dicas importantes:</strong></p><p>• Nunca traduza literalmente do português<br>• Use métricas e números (increased sales by 40%)<br>• Mantenha em uma página se tiver menos de 10 anos de experiência<br>• Use inglês americano ou britânico de forma consistente</p>'}
+};
+
+function showArticle(key){
+  const art=articles[key];
+  document.getElementById('article-tag').innerHTML=art.tag;
+  document.getElementById('article-title').textContent=art.title;
+  document.getElementById('article-content').innerHTML=art.content;
+  document.getElementById('article-modal').classList.remove('hidden');
+}
+function closeArticle(){document.getElementById('article-modal').classList.add('hidden');}
+
+document.getElementById('article-modal').addEventListener('click',function(e){if(e.target===this)closeArticle();});
+document.getElementById('mobile-preview').addEventListener('click',function(e){if(e.target===this)toggleMobilePreview();});
+
+updatePreview();
+</script>
+</body>
+</html>
