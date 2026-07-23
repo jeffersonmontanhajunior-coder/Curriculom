@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { font-family: 'Inter', sans-serif; }
+.font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+.fade-in { animation: fadeIn 0.5s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.vinho { color: #741a2f; }
+.bg-vinho { background: #741a2f; }
+.bg-vinho-claro { background: #9c2d47; }
+.text-pessego { color: #ffc6a8; }
+.bg-pessego { background: #ffc6a8; }
+.bg-pessego-claro { background: #ffe4d6; }
+.bg-creme { background: #faf6f2; }
+.bg-papel { background: #f5f0eb; }
+.text-grafite { color: #2d2420; }
+.text-warm { color: #8b7d72; }
+.border-vinho-light { border-color: rgba(116,26,47,0.1); }
+.vintage-shadow { box-shadow: 0 2px 12px rgba(45,36,32,0.06), 0 8px 32px rgba(45,36,32,0.04); }
+.premium-card { background: linear-gradient(145deg,#faf6f2,#f5f0eb); border: 1px solid rgba(116,26,47,0.08); }
+.hero-gradient { background: linear-gradient(160deg,#faf6f2,#ffe4d6,#ffc6a8); }
+.divider-vinho { height: 1px; background: linear-gradient(90deg,transparent,#741a2f,#741a2f,transparent); opacity: 0.15; }
+.btn-primary { background: linear-gradient(135deg,#741a2f,#9c2d47); box-shadow: 0 4px 16px rgba(116,26,47,0.25); }
+.btn-primary:hover { box-shadow: 0 6px 24px rgba(116,26,47,0.35); transform: translateY(-1px); }
+.btn-secondary { background: transparent; border: 1.5px solid #741a2f; color: #741a2f; }
+.btn-secondary:hover { background: #741a2f; color: #faf6f2; }
+.tag-premium { background: linear-gradient(135deg,#741a2f,#9c2d47); color: #faf6f2; }
+.tag-free { background: #ffc6a8; color: #4a0f1e; }
+input:focus, textarea:focus { outline: none; border-color: #741a2f; box-shadow: 0 0 0 3px rgba(116,26,47,0.08); }
+
+.cv-classico { background: #fff; padding: 40px 48px; font-family: 'Inter', sans-serif; color: #2d2420; }
+.cv-classico .cv-name { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600; color: #741a2f; letter-spacing: -0.5px; margin-bottom: 4px; }
+.cv-classico .cv-contact { font-size: 11px; color: #8b7d72; letter-spacing: 0.3px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid rgba(116,26,47,0.1); }
+.cv-classico .cv-section { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 600; color: #741a2f; text-transform: uppercase; letter-spacing: 2.5px; margin-top: 28px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid rgba(116,26,47,0.08); }
+.cv-classico .cv-item { margin-bottom: 14px; }
+.cv-classico .cv-item-title { font-weight: 600; font-size: 12.5px; color: #2d2420; }
+.cv-classico .cv-item-sub { font-size: 11px; color: #8b7d72; margin-top: 1px; }
+.cv-classico .cv-item-desc { font-size: 11.5px; color: #5a4d45; margin-top: 3px; line-height: 1.6; }
+.cv-classico .cv-skill { display: inline-block; background: #faf6f2; border: 1px solid rgba(116,26,47,0.1); padding: 3px 10px; border-radius: 3px; font-size: 10.5px; color: #5a4d45; margin: 2px 3px 2px 0; letter-spacing: 0.2px; }
+.cv-classico .cv-resumo { font-size: 11.5px; color: #5a4d45; line-height: 1.7; margin-bottom: 4px; }
+
+.cv-moderno { background: #fff; padding: 40px 48px; font-family: 'Inter', sans-serif; color: #2d2420; }
+.cv-moderno .cv-header { display: flex; align-items: flex-start; gap: 24px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 2px solid #741a2f; }
+.cv-moderno .cv-avatar { width: 72px; height: 72px; background: linear-gradient(135deg,#741a2f,#9c2d47); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #faf6f2; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; }
+.cv-moderno .cv-name { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 600; color: #741a2f; letter-spacing: -0.5px; }
+.cv-moderno .cv-contact { font-size: 11px; color: #8b7d72; letter-spacing: 0.3px; margin-top: 4px; }
+.cv-moderno .cv-section { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 600; color: #741a2f; text-transform: uppercase; letter-spacing: 2.5px; margin-top: 24px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.cv-moderno .cv-section::before { content: ''; width: 24px; height: 1px; background: #741a2f; }
+.cv-moderno .cv-item { margin-bottom: 14px; padding-left: 16px; border-left: 2px solid rgba(116,26,47,0.12); }
+.cv-moderno .cv-item-title { font-weight: 600; font-size: 12.5px; color: #2d2420; }
+.cv-moderno .cv-item-sub { font-size: 11px; color: #8b7d72; margin-top: 1px; }
+.cv-moderno .cv-item-desc { font-size: 11.5px; color: #5a4d45; margin-top: 3px; line-height: 1.6; }
+.cv-moderno .cv-skill { background: linear-gradient(135deg,#741a2f,#9c2d47); color: #faf6f2; padding: 4px 12px; border-radius: 2px; font-size: 10.5px; margin: 2px 3px 2px 0; display: inline-block; letter-spacing: 0.3px; }
+.cv-moderno .cv-resumo { font-size: 11.5px; color: #5a4d45; line-height: 1.7; margin-bottom: 4px; }
+
+.cv-executivo { background: #2d2420; padding: 48px 56px; font-family: 'Inter', sans-serif; color: #faf6f2; }
+.cv-executivo .cv-header { text-align: center; padding-bottom: 28px; border-bottom: 1px solid rgba(255,198,168,0.15); margin-bottom: 28px; }
+.cv-executivo .cv-name { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 500; color: #ffc6a8; letter-spacing: 2px; }
+.cv-executivo .cv-contact { font-size: 11px; color: #8b7d72; letter-spacing: 1px; margin-top: 8px; }
+.cv-executivo .cv-section { font-family: 'Cormorant Garamond', serif; font-size: 12px; font-weight: 600; color: #ffc6a8; text-transform: uppercase; letter-spacing: 3.5px; margin-top: 32px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,198,168,0.1); }
+.cv-executivo .cv-item { margin-bottom: 16px; }
+.cv-executivo .cv-item-title { font-weight: 600; font-size: 12.5px; color: #faf6f2; }
+.cv-executivo .cv-item-sub { font-size: 11px; color: #8b7d72; margin-top: 2px; }
+.cv-executivo .cv-item-desc { font-size: 11.5px; color: #c4b5a8; margin-top: 4px; line-height: 1.7; }
+.cv-executivo .cv-skill { border: 1px solid rgba(255,198,168,0.3); color: #ffc6a8; padding: 3px 12px; border-radius: 2px; font-size: 10.5px; margin: 2px 3px 2px 0; display: inline-block; letter-spacing: 0.5px; }
+.cv-executivo .cv-resumo { font-size: 11.5px; color: #c4b5a8; line-height: 1.7; margin-bottom: 4px; }
+
+.ad-countdown { font-variant-numeric: tabular-nums; font-family: 'Cormorant Garamond', serif; }
+
+/* Template Criativo — layout de 2 colunas com barra lateral vinho */
+.cv-criativo { background: #fff; font-family: 'Inter', sans-serif; color: #2d2420; display: flex; min-height: 100%; }
+.cv-criativo .cv-sidebar { width: 34%; background: #741a2f; color: #faf6f2; padding: 36px 22px; }
+.cv-criativo .cv-sidebar .cv-avatar { width: 64px; height: 64px; background: rgba(255,198,168,0.15); border: 2px solid #ffc6a8; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #ffc6a8; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; margin-bottom: 16px; }
+.cv-criativo .cv-sidebar .cv-name { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: #ffc6a8; letter-spacing: -0.3px; line-height: 1.2; }
+.cv-criativo .cv-sidebar .cv-contact { font-size: 10px; color: rgba(250,246,242,0.65); letter-spacing: 0.2px; margin-top: 10px; line-height: 1.8; word-break: break-word; }
+.cv-criativo .cv-sidebar .cv-section { font-family: 'Cormorant Garamond', serif; font-size: 11px; font-weight: 600; color: #ffc6a8; text-transform: uppercase; letter-spacing: 2px; margin-top: 26px; margin-bottom: 10px; }
+.cv-criativo .cv-sidebar .cv-skill { display: block; background: rgba(255,198,168,0.12); padding: 4px 8px; border-radius: 3px; font-size: 10px; color: #faf6f2; margin-bottom: 5px; }
+.cv-criativo .cv-sidebar .cv-item-title { font-size: 10.5px; color: #faf6f2; font-weight: 600; }
+.cv-criativo .cv-sidebar .cv-item-sub { font-size: 9.5px; color: rgba(250,246,242,0.5); }
+.cv-criativo .cv-main { width: 66%; padding: 36px 30px; }
+.cv-criativo .cv-main .cv-section { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 600; color: #741a2f; text-transform: uppercase; letter-spacing: 2.5px; margin-top: 22px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid rgba(116,26,47,0.1); }
+.cv-criativo .cv-main .cv-item { margin-bottom: 14px; }
+.cv-criativo .cv-main .cv-item-title { font-weight: 600; font-size: 12.5px; color: #2d2420; }
+.cv-criativo .cv-main .cv-item-sub { font-size: 11px; color: #8b7d72; margin-top: 1px; }
+.cv-criativo .cv-main .cv-item-desc { font-size: 11.5px; color: #5a4d45; margin-top: 3px; line-height: 1.6; }
+.cv-criativo .cv-main .cv-resumo { font-size: 11.5px; color: #5a4d45; line-height: 1.7; }
+
+/* Template Minimalista — monocromático, bem enxuto */
+.cv-minimalista { background: #fff; padding: 44px 52px; font-family: 'Inter', sans-serif; color: #2d2420; }
+.cv-minimalista .cv-name { font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 300; color: #2d2420; letter-spacing: 1px; text-transform: uppercase; }
+.cv-minimalista .cv-contact { font-size: 10.5px; color: #8b7d72; letter-spacing: 0.5px; margin-top: 6px; margin-bottom: 30px; }
+.cv-minimalista .cv-section { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 600; color: #2d2420; text-transform: uppercase; letter-spacing: 2px; margin-top: 26px; margin-bottom: 12px; }
+.cv-minimalista .cv-item { margin-bottom: 14px; }
+.cv-minimalista .cv-item-title { font-weight: 500; font-size: 12px; color: #2d2420; }
+.cv-minimalista .cv-item-sub { font-size: 10.5px; color: #8b7d72; margin-top: 1px; font-style: italic; }
+.cv-minimalista .cv-item-desc { font-size: 11px; color: #5a4d45; margin-top: 4px; line-height: 1.7; }
+.cv-minimalista .cv-skill { display: inline-block; font-size: 10.5px; color: #2d2420; margin: 0 14px 4px 0; padding-bottom: 1px; border-bottom: 1px solid rgba(45,36,32,0.2); }
+.cv-minimalista .cv-resumo { font-size: 11px; color: #5a4d45; line-height: 1.8; font-weight: 300; }
